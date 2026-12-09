@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be an odd prime and let $R$ and $S$ be associative unital rings of characteristic $p$.",
+      "id": "common-odd-prime",
+      "lean_fragment": "∀ (p : ℕ), p.Prime → p ≠ 2 →\n    ∀ (R : Type u) (S : Type v) [Ring R] [Ring S] [CharP R p] [CharP S p]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a ring $T$, $\\mathcal M(T)$ consists of all additive submonoids of $T$, ordered by inclusion.",
+      "id": "additive-submonoids",
+      "lean_fragment": "∃ f : AddSubmonoid R ≃o AddSubmonoid S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $A,B\\in\\mathcal M(T)$, the product $A\\cdot B$ is the additive submonoid of all sums $\\sum_{i=1}^{n}a_i b_i$ with $n\\ge 1$, $a_i\\in A$, and $b_i\\in B$.",
+      "id": "submonoid-product",
+      "lean_fragment": "∀ A B : AddSubmonoid R, f (A * B) = f A * f B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantale isomorphism is an order isomorphism that preserves this product for every ordered pair $A,B$.",
+      "id": "quantale-isomorphism",
+      "lean_fragment": "∃ f : AddSubmonoid R ≃o AddSubmonoid S,\n        ∀ A B : AddSubmonoid R, f (A * B) = f A * f B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If their additive-submonoid quantales $\\mathcal M(R)$ and $\\mathcal M(S)$ are isomorphic, must $R$ and $S$ be isomorphic as rings?",
+      "id": "ring-reconstruction",
+      "lean_fragment": "(∃ f : AddSubmonoid R ≃o AddSubmonoid S,\n        ∀ A B : AddSubmonoid R, f (A * B) = f A * f B) →\n      Nonempty (R ≃+* S)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf5ed0167c44dfdd6ce6ccf07465f24679ff77ee",
+  "reading": {
+    "en": {
+      "contribution": "For every common odd prime characteristic, a quantale isomorphism implies a ring isomorphism. The pinned classification directly gives a ring equivalence or identifies both rings with ZMod p, in which case the two equivalences compose through that field.",
+      "credit": "Zachary Mesyan poses Question 33 in §9 of arXiv:2611.31109v1 and proves the characteristic-2 case in Theorem 32(2). Proposition 11(3) and Theorem 17 cover prime-field quantale coincidences. TrureTuring proves the prime-characteristic classification in classify_prime at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Which information about a unital ring survives in the inclusion order and products of all its additive submonoids? Question 33 asks whether this information suffices for reconstruction when Theorem 32(2) is extended to odd prime characteristic.",
+      "statement": "Let $p$ be an odd prime and let $R$ and $S$ be associative unital rings of characteristic $p$. If their additive-submonoid quantales $\\mathcal M(R)$ and $\\mathcal M(S)$ are isomorphic, must $R$ and $S$ be isomorphic as rings?",
+      "title": "Mesyan’s Question 33 on reconstructing rings of the same odd prime characteristic"
+    },
+    "zh": {
+      "contribution": "对每个共同奇素特征，量子格同构蕴含环同构。固定的上游分类给出环同构，或者分别给出两个环与同一个素域 ZMod p 的同构，后者可经该素域复合。",
+      "credit": "Zachary Mesyan 在 arXiv:2611.31109v1 第 9 节提出问题 33，在定理 32(2) 中证明特征 2 的情形。命题 11(3) 和定理 17 给出素域的量子格同构情形。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 中以 classify_prime 证明素特征分类。",
+      "motivation": "加法子幺半群的包含关系及其乘积保留多少环结构？Mesyan 在问题 33 中询问，定理 32(2) 的环重构能否推广到奇素特征。",
+      "statement": "设 $p$ 是奇素数，$R$ 和 $S$ 是特征均为 $p$ 的结合含幺环。若它们的加法子幺半群量子格 $\\mathcal M(R)$ 与 $\\mathcal M(S)$ 同构，$R$ 和 $S$ 是否必定作为环同构？",
+      "title": "同一奇素特征下的环重构（Mesyan 问题 33）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090104-BAF5-MesyanQuestion33CommonOddPrimeReconstruction",
+  "review_scope": {
+    "boundary_cases": "Prime characteristic excludes the zero ring. Dimension one over the common prime field is included. The ordered submonoid product includes zero as a one-term sum and need not be commutative.",
+    "correspondence": {
+      "conclusion": "The existence of the quantale isomorphism implies the existence of a ring isomorphism R ≃+* S under the shared characteristic hypothesis.",
+      "correspondence": "Nat.Prime and p ≠ 2 select the odd primes. Ring and CharP express the source's ring and shared characteristic hypotheses. AddSubmonoid, OrderIso and the Pointwise product supply the quantale isomorphism, and Nonempty RingEquiv expresses the existential conclusion.",
+      "definitions": "Use the inclusion lattice of all additive submonoids and the product of positive finite sums of ordered products, as in Definition 4 and Proposition 5. An order isomorphism preserves arbitrary joins, so multiplicativity gives the paper's quantale isomorphism.",
+      "hypotheses": "For an arbitrary odd prime p and arbitrary associative unital rings R and S of exact characteristic p, assume a multiplicative order isomorphism between their additive-submonoid lattices.",
+      "reviewer": "site-review-nPbk-M1MSVr8cHxEzwfyKOOFkdXE-_kZ-cdH-NRM3yo",
+      "scope": "The frozen question extends Theorem 32(2) from the common characteristic 2 to an arbitrary common odd prime. With independently chosen primes, F₃ and F₅ have isomorphic two-element quantales and different characteristics. Question 33's second sentence asks for a classification of arbitrary unital ring pairs.",
+      "source_statement": "Zachary Mesyan, Quantales Arising From Rings, arXiv:2611.31109v1, §9 Question 33 first sentence, p. 24. Its reference is to §7 Theorem 32(2), p. 21."
+    },
+    "dependencies": "Source definitions are in §2.2 and Definition 4 and Proposition 5. The proof uses the pinned TrureTuring classify_prime in MesyanPrimeQuantale.lean at lines 760–761 and 827–842, specialized to the shared prime.",
+    "domains": "Natural prime p and independently universe-polymorphic associative unital rings R and S. The quantales consist of all additive submonoids, with no finiteness or commutativity assumption on the rings.",
+    "nonvacuity": "For each odd prime p, the pair ZMod p and ZMod p has characteristic p and the identity on its submonoids satisfies the product law. The upstream proof applies to pairs with infinite prime-field dimension as well.",
+    "preparer": "site-publication-cf5ed0167c44dfdd6ce6ccf07465f24679ff77ee",
+    "reviewer": "site-review-nPbk-M1MSVr8cHxEzwfyKOOFkdXE-_kZ-cdH-NRM3yo",
+    "source_sha256": "b7bbe860083be35196552ab8ef32b0deb88cad892b21ed4daf18efca0ad8d55b",
+    "target_digest": "7582560dec53893ef4cafadbe12261f0ef8e529a71d4078abc5e856c24b683d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zachary Mesyan"
+    ],
+    "locator": "arXiv:2611.31109v1, §9, Question 33, first sentence, printed and PDF p. 24. It asks whether Theorem 32(2), p. 21, extends to odd prime characteristic.",
+    "path": "README.md",
+    "prior_credit": "Mesyan proves reconstruction when both rings have characteristic 2 in Theorem 32(2). Proposition 11(3) gives the two-element quantale of every prime field. TrureTuring’s classify_prime classifies quantale isomorphisms for rings of prime characteristic. At a common prime p, the prime-field case also gives a ring isomorphism by composition through ZMod p.",
+    "revision": "cf5ed0167c44dfdd6ce6ccf07465f24679ff77ee",
+    "sha256": "b7bbe860083be35196552ab8ef32b0deb88cad892b21ed4daf18efca0ad8d55b"
+  },
+  "source_digest": "b7bbe860083be35196552ab8ef32b0deb88cad892b21ed4daf18efca0ad8d55b",
+  "sources": {
+    "README.md": {
+      "sha256": "b7bbe860083be35196552ab8ef32b0deb88cad892b21ed4daf18efca0ad8d55b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.Defs\nimport Mathlib.Algebra.Ring.Equiv\nimport Mathlib.Algebra.Ring.Submonoid.Pointwise\n\nopen scoped Pointwise\n\nuniverse u v\n\n/-- The first sentence of Mesyan's Question 33 for two rings of the same odd prime characteristic. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), p.Prime → p ≠ 2 →\n    ∀ (R : Type u) (S : Type v) [Ring R] [Ring S] [CharP R p] [CharP S p],\n      (∃ f : AddSubmonoid R ≃o AddSubmonoid S,\n        ∀ A B : AddSubmonoid R, f (A * B) = f A * f B) →\n      Nonempty (R ≃+* S)\n",
+    "state": "preparing",
+    "target_digest": "7582560dec53893ef4cafadbe12261f0ef8e529a71d4078abc5e856c24b683d5"
+  },
+  "target_id": "proposition"
+}

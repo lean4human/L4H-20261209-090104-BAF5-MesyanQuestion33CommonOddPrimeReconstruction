@@ -24,6 +24,30 @@
           "value": "此题询问，在每个奇素特征下，加法子幺半群的包含关系和乘法能否在环同构意义下确定原环。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime characteristic excludes the zero ring. Dimension one over the common prime field is included. The ordered submonoid product includes zero as a one-term sum and need not be commutative.",
+        "correspondence": {
+          "conclusion": "The existence of the quantale isomorphism implies the existence of a ring isomorphism R ≃+* S under the shared characteristic hypothesis.",
+          "correspondence": "Nat.Prime and p ≠ 2 select the odd primes. Ring and CharP express the source's ring and shared characteristic hypotheses. AddSubmonoid, OrderIso and the Pointwise product supply the quantale isomorphism, and Nonempty RingEquiv expresses the existential conclusion.",
+          "definitions": "Use the inclusion lattice of all additive submonoids and the product of positive finite sums of ordered products, as in Definition 4 and Proposition 5. An order isomorphism preserves arbitrary joins, so multiplicativity gives the paper's quantale isomorphism.",
+          "hypotheses": "For an arbitrary odd prime p and arbitrary associative unital rings R and S of exact characteristic p, assume a multiplicative order isomorphism between their additive-submonoid lattices.",
+          "reviewer": "site-review-nPbk-M1MSVr8cHxEzwfyKOOFkdXE-_kZ-cdH-NRM3yo",
+          "scope": "The frozen question extends Theorem 32(2) from the common characteristic 2 to an arbitrary common odd prime. With independently chosen primes, F₃ and F₅ have isomorphic two-element quantales and different characteristics. Question 33's second sentence asks for a classification of arbitrary unital ring pairs.",
+          "source_statement": "Zachary Mesyan, Quantales Arising From Rings, arXiv:2611.31109v1, §9 Question 33 first sentence, p. 24. Its reference is to §7 Theorem 32(2), p. 21."
+        },
+        "dependencies": "Source definitions are in §2.2 and Definition 4 and Proposition 5. The proof uses the pinned TrureTuring classify_prime in MesyanPrimeQuantale.lean at lines 760–761 and 827–842, specialized to the shared prime.",
+        "domains": "Natural prime p and independently universe-polymorphic associative unital rings R and S. The quantales consist of all additive submonoids, with no finiteness or commutativity assumption on the rings.",
+        "evidence": {
+          "audit_sha256": "c21716bc3337deb62151339335f6a9ad8bf2fe3275051dd4ca92d049fc21fe6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69936d5c208b446220ad52583615f39dfd4d6664d02b4495126cf38024218d05"
+        },
+        "nonvacuity": "For each odd prime p, the pair ZMod p and ZMod p has characteristic p and the identity on its submonoids satisfies the product law. The upstream proof applies to pairs with infinite prime-field dimension as well.",
+        "preparer": "site-publication-cf5ed0167c44dfdd6ce6ccf07465f24679ff77ee",
+        "reviewer": "site-review-nPbk-M1MSVr8cHxEzwfyKOOFkdXE-_kZ-cdH-NRM3yo",
+        "source_sha256": "b7bbe860083be35196552ab8ef32b0deb88cad892b21ed4daf18efca0ad8d55b",
+        "target_digest": "7582560dec53893ef4cafadbe12261f0ef8e529a71d4078abc5e856c24b683d5"
+      },
       "source": {
         "authors": [
           "Zachary Mesyan"
@@ -34,7 +58,7 @@
         "revision": "cf5ed0167c44dfdd6ce6ccf07465f24679ff77ee",
         "sha256": "b7bbe860083be35196552ab8ef32b0deb88cad892b21ed4daf18efca0ad8d55b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7582560dec53893ef4cafadbe12261f0ef8e529a71d4078abc5e856c24b683d5"
     }
   }
