@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090104-BAF5-MesyanQuestion33CommonOddPrimeReconstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be an odd prime and let $R$ and $S$ be associative unital rings of characteristic $p$. If their additive-submonoid quantales $\\mathcal M(R)$ and $\\mathcal M(S)$ are isomorphic, must $R$ and $S$ be isomorphic as rings?",
+          "title": "Mesyan’s Question 33 on reconstructing rings of the same odd prime characteristic",
+          "value": "The question asks whether the inclusion order and the products of additive submonoids determine a ring up to isomorphism in each odd prime characteristic."
+        },
+        "zh": {
+          "statement": "设 $p$ 是奇素数，$R$ 和 $S$ 是特征均为 $p$ 的结合含幺环。若它们的加法子幺半群量子格 $\\mathcal M(R)$ 与 $\\mathcal M(S)$ 同构，$R$ 和 $S$ 是否必定作为环同构？",
+          "title": "同一奇素特征下的环重构（Mesyan 问题 33）",
+          "value": "此题询问，在每个奇素特征下，加法子幺半群的包含关系和乘法能否在环同构意义下确定原环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zachary Mesyan"
+        ],
+        "locator": "arXiv:2611.31109v1, §9, Question 33, first sentence, printed and PDF p. 24. It asks whether Theorem 32(2), p. 21, extends to odd prime characteristic.",
+        "path": "README.md",
+        "prior_credit": "Mesyan proves reconstruction when both rings have characteristic 2 in Theorem 32(2). Proposition 11(3) gives the two-element quantale of every prime field. TrureTuring’s classify_prime classifies quantale isomorphisms for rings of prime characteristic. At a common prime p, the prime-field case also gives a ring isomorphism by composition through ZMod p.",
+        "revision": "cf5ed0167c44dfdd6ce6ccf07465f24679ff77ee",
+        "sha256": "b7bbe860083be35196552ab8ef32b0deb88cad892b21ed4daf18efca0ad8d55b"
+      },
+      "state": "preparing",
+      "target_digest": "7582560dec53893ef4cafadbe12261f0ef8e529a71d4078abc5e856c24b683d5"
+    }
+  }
 }
